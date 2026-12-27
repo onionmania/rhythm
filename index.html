@@ -49,7 +49,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel);border-radius:18px;padding:5px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .seg button{min-height:44px;border-radius:14px;font-size:17px;color:var(--dim)}.seg button[aria-pressed=true]{background:linear-gradient(#5b74d8,#3b4fae);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .lk2{min-height:54px;padding:0 16px;border-radius:18px;font-size:17px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
-#cr{justify-self:center;font-size:14px;color:#e6edff;min-height:36px;padding:0 16px;border-radius:14px;background:rgba(8,12,34,.6);margin-top:-4px}
+#cr,#syB0{font-size:14px;color:#e6edff;min-height:36px;padding:0 16px;border-radius:14px;background:rgba(8,12,34,.6);margin-top:-4px}.sm{display:flex;justify-content:center;gap:10px}
+#syP{display:grid;place-items:center;width:170px;height:170px;margin:18px auto;border-radius:50%;font:400 44px/1 Gugi,Jua,sans-serif;color:#fff;background:radial-gradient(circle at 40% 28%,#ff9aae,#ec3a62 58%,#a3123f);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 8px 0 #7d0d31;touch-action:none;user-select:none}#syP.hit{animation:syh .16s}@keyframes syh{40%{transform:translateY(6px) scale(.96)}}
+.trk{position:relative;height:84px;margin:16px 0 10px;border-radius:18px;background:rgba(5,8,28,.7);overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line)}.trk i{position:absolute;left:62%;top:8px;bottom:8px;width:6px;margin-left:-3px;border-radius:3px;background:#ffe08a;box-shadow:0 0 14px #ffc62e}.trk u{position:absolute;left:62%;top:22px;width:18px;height:40px;margin-left:-9px;border-radius:7px;background:linear-gradient(#9df0ff,#25b6e8);box-shadow:0 0 12px #38d8ff}
+.stp{display:flex;align-items:center;justify-content:center;gap:16px}.stp button{width:60px;height:54px;border-radius:18px;font-size:32px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line)}.stp b{font:400 28px Gugi,Jua,sans-serif;min-width:84px;text-align:center}.hint{font-size:15px;color:var(--dim);margin:8px 0 14px}
+#sync .trk,#sync .stp,#sync .hint,#sync #syR{display:none}#sync.see .trk{display:block}#sync.see .stp{display:flex}#sync.see .hint,#sync.see #syR{display:block}#sync.see #syP,#sync.see #sySkip,#sync:not(.see) #syX{display:none}#sync .btn.w{grid-column:1/-1}
 </style>
 <section id="home" class="scr on">
   <h1>쿵짝<br>우주여행</h1>
@@ -58,7 +62,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div class="hb">
     <button class="btn df ez" data-go="e"><b>쉬움</b><small>건반 2~3개, 천천히</small><span class="ln"><u></u><u></u><u></u></span></button>
     <button class="btn df" data-go="h"><b>어려움</b><small>건반 4~6개, 더 빠르게</small><span class="ln"><u></u><u></u><u></u><u></u><u></u><u></u></span></button>
-    <button id="cr">그림 출처</button>
+    <div class="sm"><button id="syB0">싱크 맞추기</button><button id="cr">그림 출처</button></div>
   </div>
 </section>
 
@@ -139,6 +143,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#ffcb3d"/><stop offset="1" stop-color="#f08a1c"/></linearGradient></defs></svg>
 <div class="ov" id="res"><div class="card"><h3 id="rMsg"></h3><p class="fact" id="rFact"></p><div class="bigst" id="rStars"></div><div class="stat" id="rStat"></div><div class="cbtn"><button class="btn full" id="rNext">다음 노래</button><button class="btn w" id="rAgain">한 번 더</button><button class="btn w" id="rMap">노래 고르기</button></div></div></div>
 <div class="ov" id="pau"><div class="card"><h3>잠깐 쉬어요</h3><div class="cbtn" style="margin-top:20px"><button class="btn full" id="pGo">계속하기</button><button class="btn w" id="pRe">처음부터</button><button class="btn w" id="pQuit">노래 고르기</button></div></div></div>
+<div class="ov" id="sync"><div class="card"><h3>싱크 맞추기</h3><p id="syT"></p>
+ <button id="syP">톡!</button>
+ <div class="trk"><i id="syL"></i><u id="syA"></u><u id="syB"></u></div>
+ <div class="stp"><button data-sy="-.01" aria-label="막대를 빠르게">−</button><b id="syV">0</b><button data-sy=".01" aria-label="막대를 늦게">+</button></div>
+ <p class="hint">소리가 더 늦으면 +, 소리가 더 빠르면 − 를 눌러요.</p>
+ <div class="cbtn"><button class="btn full" id="syX">다 됐어요</button><button class="btn w" id="sySkip">손으로 맞추기</button><button class="btn w" id="syR">다시 재기</button></div></div></div>
 <div class="ov" id="info"><div class="card"><h3>그림 출처</h3><p>태양, 여덟 행성, 달: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0). 크기와 밝기를 바꿨어요.</p><p>위성, 왜소행성, 소행성, 혜성, 금성 구름: <a href="https://github.com/CelestiaProject/CelestiaContent">Celestia 프로젝트</a>. NASA, JPL, USGS, ESA 자료를 바탕으로 Askaniy Anpilogov, ItzImcool, AstroChara, cubicApocalypse, John van Vliet, Björn Jónsson, Paul Schenk, Philip Stooke 등이 만들었어요. 파일마다 CC0, CC BY, CC BY-SA, GPL 조건이 달라요. 명왕성과 카론은 CC BY-NC-SA 3.0이라 돈을 버는 데는 쓸 수 없어요.</p><p>사탕이나 트리 같은 크리스마스 별나라와 성단 그림은 이 게임을 위해 새로 그렸어요. 태양계 밖의 행성, 성운, 펄서, 블랙홀, 은하도 상상해서 그린 모습이에요. 하우메아, 마케마케, 에리스도 가까이서 찍은 사진이 아직 없어서 상상한 모습이고, 핼리 혜성에는 다른 혜성의 표면을 썼어요.</p><button class="btn w" id="iX" style="width:100%">닫기</button></div></div>
 
 <script src="songs.js"></script>

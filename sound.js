@@ -66,10 +66,12 @@ function arrange(st,b,c,cu,first,e,d){const p4=b%4,p3=b%3,tri=cu===3,p=tri?p3:p4
 /* 곡 하나의 모든 소리를 시간순으로 준비 */
 function plan(song,spb,notes,beats){const ev=[];const ch=song.ch.split(' '),cu=song.cu;
  for(let b=0;b<beats;b++){const k=Math.min(ch.length-1,Math.floor(b/cu)),c=chord(ch[k]);const E=(i,m,o,l,v)=>{if(v>0&&m)ev.push([(b+o)*spb,i,m,l*spb,v])},D=(n,o,v)=>ev.push([(b+o)*spb,n,0,0,v]);arrange(song.st,b,c,cu,b%cu===0,E,D)}
- const [l1,l2]=LEAD[song.st];for(const n of notes){if(n.n==='R')continue;const m=midi(n.n);ev.push([n.b*spb,l1,m,Math.max(.16,n.d*spb*.95),n.tg?.05:.20])}
+ const [l1,l2]=LEAD[song.st];for(const n of notes){if(n.n==='R')continue;if(n.tg)continue;const m=midi(n.n);ev.push([Math.max(0,n.b*spb-(ONS[l1]||0)),l1,m,Math.max(.16,n.d*spb*.95),.20])}
  const last=chord(ch[ch.length-1]);[last.R,...last.t,last.t[0]+12].forEach((m,i)=>ev.push([beats*spb+i*.03,i?(l1==='square'?'bell':'piano'):'bass',m,2.2,i?.12:.3]));ev.push([beats*spb,'ohat',0,0,.3]);
  return ev.sort((a,b)=>a[0]-b[0])}
-function hit(ac,dst,st,m,t,dur,v){const [a,b]=LEAD[st];note(ac,dst,a,m,t,Math.max(.32,dur),.42*v);if(b)note(ac,dst,b,m+(b==='flute'||b==='box'||b==='bell'?12:0),t,Math.max(.32,dur),.15*v)}
+/* 천천히 커지는 악기는 그만큼 먼저 울려야 귀에 제 박자로 들림 */
+const ONS={flute:.026,string:.045,organ:.018,brass:.022};
+function hit(ac,dst,st,m,t,dur,v){const [a,b]=LEAD[st];note(ac,dst,a,m,t-(ONS[a]||0),Math.max(.32,dur),.42*v);if(b)note(ac,dst,b,m+(b==='flute'||b==='box'||b==='bell'?12:0),t-(ONS[b]||0),Math.max(.32,dur),.15*v)}
 /* 큰 우주 공간 같은 울림 */
 function chain(ac){const inp=ac.createGain(),cmp=ac.createDynamicsCompressor(),rv=ac.createConvolver(),wet=ac.createGain(),out=ac.createGain();const N=ac.sampleRate*1.7|0,ir=ac.createBuffer(2,N,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<N;i++){const t=i/ac.sampleRate;y+=((Math.random()*2-1)-y)*(.65*Math.exp(-t*1.6)+.08);d[i]=y*Math.exp(-t*3.6)*Math.min(1,t*140)}}rv.buffer=ir;wet.gain.value=.30;cmp.threshold.value=-13;cmp.ratio.value=5;cmp.attack.value=.004;cmp.release.value=.18;out.gain.value=.5;const lim=ac.createWaveShaper(),cu=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cu[i]=Math.sign(x)*(a<.6?a:.6+.36*Math.tanh((a-.6)/.36))}lim.curve=cu;inp.connect(cmp);inp.connect(rv);rv.connect(wet);wet.connect(cmp);cmp.connect(out);out.connect(lim);lim.connect(ac.destination);return inp}
 return {midi,note,drum,plan,hit,chain,LEAD,buf};
