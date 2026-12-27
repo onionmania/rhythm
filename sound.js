@@ -15,6 +15,7 @@ const INS={
  box:()=>add(1.8,[[1,.6,.7],[3.98,.16,.22],[6.3,.08,.09],[2,.08,.4]],at(.002)),bell:()=>add(2.2,[[1,.5,1.1],[2.76,.22,.5],[5.4,.1,.25],[2,.12,.8],[8.9,.04,.1]],at(.002)),
  flute:()=>add(3,[[1,.7,9],[2,.16,9],[3,.05,9]],fade(.05,.2)),
  string:()=>add(3.6,saw(9,[[.9965,.2],[1,.22],[1.0042,.2]]),fade(.09,.4)),
+ organ:()=>add(3,[[.5,.28,9],[1,.5,9],[2,.30,9],[3,.13,9],[4,.12,9],[6,.04,9],[8,.03,9]],fade(.035,.15)),
  brass:()=>{const d=add(3,saw(11,[[1,.3],[1.002,.16]]),fade(.03,.2));let y=0;for(let i=0;i<d.length;i++){const c=.12+.5*Math.min(1,i/SR/.07)*(.55+.45*Math.exp(-i/SR*2.4));y+=(d[i]-y)*c;d[i]=y*1.3}return d},
  square:()=>add(2.4,[1,3,5,7,9,11,13].map(k=>[k,.5/k,9]),fade(.004,.1)),lead:()=>add(3,saw(12,[[.997,.18],[1.003,.18],[.5,.1]]),fade(.008,.15)),
  dist:()=>{const d=add(1.6,saw(6,[[.5,.5],[.7492,.4],[1,.3]]),at(.004));let y=0;for(let i=0;i<d.length;i++){y+=(Math.tanh(d[i]*5)-y)*.42;d[i]=y*.6*Math.exp(-i/SR*1.4)}return d},
@@ -34,10 +35,14 @@ function note(ac,dst,ins,m,t,dur,v){const s=ac.createBufferSource(),g=ac.createG
 function drum(ac,dst,n,t,v){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf(ac,n);g.gain.value=v;s.connect(g);g.connect(dst);s.start(Math.max(t,ac.currentTime))}
 /* ---- 화음 ---- */
 const chord=c=>{const min=c.endsWith('m'),r=SEMI[c[0]]+(c[1]==='#'?1:0),R=r+(r<4?48:36);return {R,F:R+7,t:[0,min?3:4,7].map(i=>{let x=r+i+48;while(x<55)x+=12;while(x>66)x-=12;return x}).sort((a,b)=>a-b)}};
-const LEAD={box:['box','bell'],pluck:['pluck','flute'],country:['pluck','string'],dixie:['brass'],rock:['lead','guitar'],march:['brass','flute'],dream:['flute','box'],waltz:['string','flute'],bossa:['flute','pluck'],bells:['bell','box'],orch:['string','flute'],disco:['lead','bell'],harpsi:['harpsi'],gayo:['flute','pluck'],pop:['piano','string'],piano:['piano'],chip:['square'],rag:['piano'],spooky:['pizz','square'],gallop:['brass','flute']};
+const LEAD={choir:['organ','bell'],sleigh:['bell','brass'],snow:['box','flute'],harpsi4:['harpsi'],box:['box','bell'],pluck:['pluck','flute'],country:['pluck','string'],dixie:['brass'],rock:['lead','guitar'],march:['brass','flute'],dream:['flute','box'],waltz:['string','flute'],bossa:['flute','pluck'],bells:['bell','box'],orch:['string','flute'],disco:['lead','bell'],harpsi:['harpsi'],gayo:['flute','pluck'],pop:['piano','string'],piano:['piano'],chip:['square'],rag:['piano'],spooky:['pizz','square'],gallop:['brass','flute']};
 /* 박 하나(b)에 들어가는 반주. e(악기,음,박위치,길이,세기) d(북,박위치,세기) */
 function arrange(st,b,c,cu,first,e,d){const p4=b%4,p3=b%3,tri=cu===3,p=tri?p3:p4,T=c.t;const ch=(i,o,l,v)=>T.forEach(x=>e(i,x,o,l,v));const pad=v=>{if(first)ch('string',0,cu,v)};
  switch(st){
+ case 'choir':if(first){ch('organ',0,cu,.04);e('bass',c.R,0,cu*.95,.2);ch('string',0,cu,.02)}if(p%2===0)e('bell',T[p%3]+12,0,1.4,.045);e('bell',T[(p+1)%3]+12,.5,1,.022);if(b%(tri?6:8)===0)d('timp',0,.17);break;
+ case 'sleigh':d('jing',0,.24);d('jing',.5,.15);if(tri){if(p3===0)e('bass',c.R,0,.9,.3),d('kick',0,.26);else ch('pluck',0,.5,.075),d('brush',0,.14)}else{e('bass',p4%2?c.F:c.R,0,.8,.28);d(p4%2?'clap':'kick',0,p4%2?.15:.36);if(p4%2)ch('brass',0,.3,.035);ch('pluck',.5,.35,.055)}e('box',T[(b*2+1)%3]+12,.5,.6,.05);break;
+ case 'snow':pad(.042);e('box',T[tri?p3:[0,2,1,2][p4]]+12,0,1.3,.07);e('box',T[(p+1)%3]+24,.5,1,.032);d('jing',0,.07);if(p===0)e('bass',c.R,0,cu,.2),d('timp',0,.08);break;
+ case 'harpsi4':if(first)e('string',c.R,0,cu,.10),e('bass',c.R,0,1.4,.17);e('harpsi',T[[0,2,1,2][p4]],0,.9,.065);e('harpsi',T[1],.5,.5,.045);d(p4%2?'duk':'kung',0,p4%2?.10:.18);break;
  case 'box':pad(.035);e('box',T[[0,2,1,2][p4]]+12,0,1,.09);e('box',T[1]+12,.5,.5,.06);if(first)e('bass',c.R,0,1.8,.16);break;
  case 'pluck':if(tri){if(p3===0)e('bass',c.R,0,1.4,.28),d('kick',0,.22);else ch('pluck',0,.6,.075),d('shake',0,.16)}else{e(p4%2?'pluck':'bass',p4%2?T[0]:p4?c.F:c.R,0,1,p4%2?.05:.28);if(p4%2)ch('pluck',0,.6,.085);d(p4%2?'clap':'kick',0,p4%2?.12:.3);d('shake',.5,.14)}break;
  case 'country':e('bass',p4%2?0:p4?c.F:c.R,0,p4%2?0:.9,p4%2?0:.32);if(p4%2){ch('pluck',0,.4,.1);d('brush',0,.4)}else d('kick',0,.28);e('pluck',T[(b*2+1)%3]+12,.5,.4,.07);d('hat',.5,.14);if(p4===3)d('wood',.5,.12);break;

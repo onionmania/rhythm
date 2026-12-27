@@ -1,4 +1,4 @@
-/* 쿵짝 우주여행 노래 40곡 — 저작권이 끝난 동요·민요·클래식과 새로 만든 곡.
+/* 쿵짝 우주여행 노래 60곡 — 저작권이 끝난 동요·민요·클래식·캐럴과 새로 만든 곡.
    악보: "음이름옥타브/박", R=쉼, | 는 보기용 마디선. ch: 화음 하나가 cu박. st: 반주 스타일 */
 window.KJ_SONGS=(()=>{
 const x=(s,n)=>Array(n).fill(s).join(' ');
@@ -19,8 +19,8 @@ const dan=(p,a,b,c,h1,h2)=>`${a}/1 ${b}/1 ${c}/1 | ${c}/1 ${h1}/1 ${h1}/1 | R/1 
 const danube='R/2 C4/1 | '+[dan('C4','C4','E4','G4','G5','E5'),dan('B3','C4','E4','G4','G5','F5'),dan('B3','B3','D4','A4','A5','F5'),dan('C4','B3','D4','A4','A5','E5')].join(' | ')
  +' | C4/1 E4/1 G4/1 | C5/1 C6/1 C6/1 | R/1 G5/1 G5/1 | R/2 C4/1 | C4/1 E4/1 G4/1 | C5/1 C6/1 C6/1 | R/1 A5/1 A5/1 | R/2 D4/1 | D4/1 F4/1 A4/1 | A4/3 | A4/1 F#4/1 G4/1 | E5/3 | E5/1 C5/1 E4/1 | E4/2 D4/1 | A4/2 G4/1 | C4/3';
 const rain='G4/.5 G4/.5 E4/1 G4/.5 G4/.5 E4/1 A4/.5 G4/.5 F4/.5 E4/.5 D4/2 F4/.5 F4/.5 D4/1 F4/.5 F4/.5 D4/1 G4/.5 F4/.5 E4/.5 D4/.5 C4/2 E4/1 G4/1 C5/1 A4/1 G4/1 E4/1 G4/2 F4/.5 E4/.5 D4/1 G4/.5 F4/.5 E4/1 D4/1 G3/1 C4/2';
-const jb1='E4/1 E4/1 E4/2 E4/1 E4/1 E4/2 E4/1 G4/1 C4/1.5 D4/.5 E4/4';
-const jingle=jb1+' F4/1 F4/1 F4/1.5 F4/.5 F4/1 E4/1 E4/1 E4/.5 E4/.5 E4/1 D4/1 D4/1 E4/1 D4/2 G4/2 '+jb1+' F4/1 F4/1 F4/1 F4/1 F4/1 E4/1 E4/1 E4/.5 E4/.5 G4/1 G4/1 F4/1 D4/1 C4/4';
+const jv='G4/1 E5/1 D5/1 C5/1 | G4/3 G4/.5 G4/.5 | G4/1 E5/1 D5/1 C5/1 | A4/4',jv2='A4/1 F5/1 E5/1 D5/1 | B4/4 | G5/1 G5/1 F5/1 D5/1 | E5/4',jb1='E5/1 E5/1 E5/2 | E5/1 E5/1 E5/2 | E5/1 G5/1 C5/1.5 D5/.5 | E5/4';
+const jingle=`${jv} | ${jv2} | ${jv} | A4/1 F5/1 E5/1 D5/1 | G5/1 G5/1 G5/1 G5/1 | A5/1 G5/1 F5/1 D5/1 | C5/2 G5/2 | ${jb1} | F5/1 F5/1 F5/1.5 F5/.5 | F5/1 E5/1 E5/1 E5/.5 E5/.5 | E5/1 D5/1 D5/1 E5/1 | D5/2 G5/2 | ${jb1} | F5/1 F5/1 F5/1 F5/1 | F5/1 E5/1 E5/1 E5/.5 E5/.5 | G5/1 G5/1 F5/1 D5/1 | C5/4`;
 const nwA='E4/1.5 G4/.5 G4/2 | E4/1.5 D4/.5 C4/2 | D4/1 E4/1 G4/1.5 E4/.5 | D4/4 | E4/1.5 G4/.5 G4/2 | E4/1.5 D4/.5 C4/2 | D4/1 E4/1 D4/1.5 C4/.5 | C4/4';
 const newworld=nwA+' | A4/1.5 C5/.5 C5/2 | B4/1 G4/1 A4/2 | A4/1 C5/1 B4/1 G4/1 | A4/4 | '+nwA;
 const fj='C4/1 D4/1 E4/1 C4/1 C4/1 D4/1 E4/1 C4/1 E4/1 F4/1 G4/2 E4/1 F4/1 G4/2 G4/.5 A4/.5 G4/.5 F4/.5 E4/1 C4/1 G4/.5 A4/.5 G4/.5 F4/.5 E4/1 C4/1 C4/1 G3/1 C4/2 C4/1 G3/1 C4/2';
@@ -62,6 +62,42 @@ const tellA=wta+' | '+wt;
 const tell=`R/1.5 G4/.25 G4/.25 | ${tellA} | ${tellA} | ${up(tellA,1)} | ${tellA} | C5/2 | C5/2 | C5/2`;
 const cc1='C4/2 D4/.5 F4/.5 E4/.5 D4/.5 G4/1 G4/1 G4/.5 A4/.5 E4/.5 F4/.5 D4/1 D4/1 D4/.5 F4/.5 E4/.5 D4/.5';
 const cancan=cc1+' C4/.5 C5/.5 B4/.5 A4/.5 G4/.5 F4/.5 E4/.5 D4/.5 '+cc1+' C4/.5 C5/.5 G4/.5 E4/.5 C4/2';
+/* ---------- 캐럴 ---------- */
+/* 반음 k만큼 옮기기 */
+const NN=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],tp=(s,k)=>s.replace(/([A-G]#?)(\d)\//g,(m,n,o)=>{const v=NN.indexOf(n)+k+12*o;return NN[(v%12+12)%12]+Math.floor(v/12)+'/'}),tc=(s,k)=>s.replace(/([A-G]#?)(m?)(?= |$)/g,(m,n,q)=>NN[(NN.indexOf(n)+k+12)%12]+q);
+const silent='G4/1.5 A4/.5 G4/1 | E4/3 | G4/1.5 A4/.5 G4/1 | E4/3 | D5/2 D5/1 | B4/3 | C5/2 C5/1 | G4/3 | A4/2 A4/1 | C5/1.5 B4/.5 A4/1 | G4/1.5 A4/.5 G4/1 | E4/3 | A4/2 A4/1 | C5/1.5 B4/.5 A4/1 | G4/1.5 A4/.5 G4/1 | E4/3 | D5/2 D5/1 | F5/1.5 D5/.5 B4/1 | C5/3 | E5/3 | C5/1 G4/1 E4/1 | G4/1.5 F4/.5 D4/1 | C4/3 | C4/3';
+const jw='C5/1 B4/.75 A4/.25 | G4/1.5 F4/.5 | E4/1 D4/1 | C4/1.5 G4/.5 | A4/1.5 A4/.5 | B4/1.5 B4/.5 | C5/1.5 C5/.5 | C5/.5 B4/.5 A4/.5 G4/.5 | G4/.75 F4/.25 E4/.5 C5/.5 | C5/.5 B4/.5 A4/.5 G4/.5 | G4/.75 F4/.25 E4/.5 E4/.5 | E4/.5 E4/.5 E4/.5 E4/.25 F4/.25 | G4/1.5 F4/.25 E4/.25 | D4/.5 D4/.5 D4/.5 D4/.25 E4/.25 | F4/1.5 E4/.25 D4/.25 | C4/.5 C5/1 A4/.5 | G4/.75 F4/.25 E4/.5 F4/.5 | E4/1 D4/1 | C4/2 | R/2';
+const wwV='C5/1 C5/.5 D5/.5 C5/.5 B4/.5 | A4/1 A4/1 A4/1 | D5/1 D5/.5 E5/.5 D5/.5 C5/.5 | B4/1 G4/1 G4/1 | E5/1 E5/.5 F5/.5 E5/.5 D5/.5 | C5/1 A4/1 G4/.5 G4/.5 | A4/1 D5/1 B4/1 | C5/2 G4/1';
+const wish=`R/2 G4/1 | ${wwV} | C5/1 C5/1 C5/1 | B4/2 B4/1 | C5/1 B4/1 A4/1 | G4/2 D5/1 | E5/1 D5/1 C5/1 | G5/1 G4/1 G4/.5 G4/.5 | A4/1 D5/1 B4/1 | C5/2 G4/1 | ${wwV.replace(/G4\/1$/,'R/1')}`;
+const dkA='G4/1.5 F4/.5 E4/1 D4/1 | C4/1 D4/1 E4/1 C4/1 | D4/.5 E4/.5 F4/.5 D4/.5 E4/1.5 D4/.5 | C4/1 B3/1 C4/2';
+const deck=`${dkA} | ${dkA} | D4/1.5 E4/.5 F4/1 D4/1 | E4/1.5 F4/.5 G4/1 D4/1 | E4/.5 F#4/.5 G4/1 A4/.5 B4/.5 C5/1 | B4/1 A4/1 G4/2 | G4/1.5 F4/.5 E4/1 D4/1 | C4/1 D4/1 E4/1 C4/1 | A4/.5 A4/.5 A4/.5 A4/.5 G4/1.5 F4/.5 | E4/1 D4/1 C4/2`;
+const nlA='C4/1.5 D4/.5 E4/.5 F4/.5 | G4/2 A4/.5 B4/.5 | C5/1 B4/1 A4/1 | G4/2 A4/.5 B4/.5 | C5/1 B4/1 A4/1 | G4/1 A4/1 B4/1 | C5/1 G4/1 F4/1 | E4/2 E4/.5 D4/.5';
+const noel=`R/2 E4/.5 D4/.5 | ${nlA} | ${nlA} | C4/1.5 D4/.5 E4/.5 F4/.5 | G4/2 C5/.5 B4/.5 | A4/2 A4/1 | G4/3 | C5/1 B4/1 A4/1 | G4/1 A4/1 B4/1 | C5/1 G4/1 F4/1 | E4/3`;
+const hark='G4/1 C5/1 C5/1.5 B4/.5 | C5/1 E5/1 E5/1 D5/1 | G5/1 G5/1 G5/1.5 F5/.5 | E5/1 D5/1 E5/2 | G4/1 C5/1 C5/1.5 B4/.5 | C5/1 E5/1 E5/1 D5/1 | G5/1 D5/1 D5/1.5 B4/.5 | B4/1 A4/1 G4/2 | G5/1 G5/1 G5/1 C5/1 | F5/1 E5/1 E5/1 D5/1 | G5/1 G5/1 G5/1 C5/1 | F5/1 E5/1 E5/1 D5/1 | A5/1 A5/1 A5/1 G5/1 | F5/1 E5/1 F5/2 | D5/1 E5/.5 F5/.5 G5/1.5 C5/.5 | C5/1 D5/1 E5/2 | A5/1.5 A5/.5 A5/1 G5/1 | F5/1 E5/1 F5/2 | D5/1 E5/.5 F5/.5 G5/1.5 C5/.5 | C5/1 D5/1 C5/2';
+const adeste='R/3 C5/1 | C5/2 G4/1 C5/1 | D5/2 G4/2 | E5/1 D5/1 E5/1 F5/1 | E5/2 D5/1 C5/1 | C5/2 B4/1 A4/1 | B4/1 C5/1 D5/1 E5/1 | B4/2 A4/1.5 G4/.5 | G4/4 | G5/2 F5/1 E5/1 | F5/2 E5/2 | D5/1 E5/1 C5/1 D5/1 | B4/1.5 A4/.5 G4/1 C5/1 | C5/1 B4/1 C5/1 D5/1 | C5/2 G4/1 E5/1 | E5/1 D5/1 E5/1 F5/1 | E5/2 D5/1 E5/1 | F5/1 E5/1 D5/1 C5/1 | B4/2 C5/1 F5/1 | E5/2 D5/1.5 C5/.5 | C5/4';
+const glA='E4/1 E4/1 E4/1 G4/1 | G4/1.5 F4/.5 E4/2 | E4/1 D4/1 E4/1 G4/1 | E4/1.5 D4/.5 C4/2',glB='G4/2 A4/.5 G4/.5 F4/.5 E4/.5 | F4/2 G4/.5 F4/.5 E4/.5 D4/.5 | E4/2 F4/.5 E4/.5 D4/.5 C4/.5 | D4/1.5 G3/.5 G3/2 | C4/1 D4/1 E4/1 F4/1 | E4/2 D4/2';
+const gloria=tp(`${glA} | ${glA} | ${glB} | ${glB} | C4/4`,5);
+const bethl=tp('R/3 E4/1 | E4/1 E4/1 D#4/1 E4/1 | G4/1 F4/1 A3/1 D4/1 | C4/1 B3/.5 C4/.5 D4/1 G3/1 | E4/3 E4/1 | E4/1 E4/1 A4/1 G4/1 | G4/1 F4/1 A3/1 D4/1 | C4/1 B3/.5 C4/.5 E4/1.5 D4/.5 | C4/3 E4/1 | E4/1 E4/1 D4/1 C4/1 | B3/2 B3/1 B3/1 | A3/1 B3/1 C4/1 D4/1 | E4/3 E4/1 | E4/1 E4/1 D#4/1 E4/1 | G4/1 F4/1 A3/1 A4/1 | G4/1 C4/1 E4/1.5 D4/.5 | C4/4',5);
+const awV='C5/1.5 A#4/.5 A4/1 | A4/1.5 G4/.5 F4/1 | F4/1 E4/1 D4/1 | C4/2 C4/1 | C4/1.5 D4/.5 C4/1 | C4/1 G4/1 E4/1 | D4/1 C4/1 F4/1 | A4/2 C5/1 | C5/1.5 A#4/.5 A4/1 | A4/1.5 G4/.5 F4/1 | F4/1 E4/1 D4/1 | C4/2 C4/1 | A#4/1.5 A4/.5 G4/1 | A4/1 G4/1 F4/1 | G4/1 D4/1 E4/1';
+const manger=`R/2 C5/1 | ${awV} | F4/2 C5/1 | ${awV} | F4/3`;
+const tnA='F4/.75 F4/.25 F4/1.5 G4/.5 | A4/.75 A4/.25 A4/1.5 A4/.5 | G4/.5 A4/.5 A#4/1 E4/1',tnn=n=>`${tnA} | G4/1 F4/1.5 ${n}/.5`;
+const tannen=`R/2.5 C4/.5 | ${tnn('C4')} | ${tnn('C5')} | C5/.5 A4/.5 D5/1.5 C5/.5 | C5/.5 A#4/.5 A#4/1.5 A#4/.5 | A#4/.5 G4/.5 C5/1.5 A#4/.5 | A#4/.5 A4/.5 A4/1.5 C4/.5 | ${tnA} | G4/1 F4/2`;
+const kgA='E5/2 D5/1 | C5/2 A4/1 | B4/1 C5/1 B4/1 | A4/3',kgB='C5/2 C5/1 | C5/2 G4/1 | C5/2 A4/1 | C5/3';
+const kings=`${kgA} | ${kgA} | C5/2 C5/1 | D5/2 D5/1 | E5/2 E5/1 | G5/1 F5/1 E5/1 | D5/1 E5/1 D5/1 | C5/2 B4/1 | A4/3 | G4/3 | ${kgB} | ${kgB} | C5/2 C5/1 | D5/2 E5/1 | F5/2 E5/1 | D5/2 E5/1 | ${kgB}`;
+const wcA='C4/1 C4/1 C4/1 D4/1 | C4/1 C4/1 G3/2 | A3/1 G3/1 A3/1 B3/1 | C4/2 C4/2';
+const wences=tp(`${wcA} | ${wcA} | G4/1 F4/1 E4/1 D4/1 | E4/1 D4/1 C4/2 | A3/1 G3/1 A3/1 B3/1 | C4/2 C4/2 | G3/1 G3/1 A3/1 B3/1 | C4/1 C4/1 D4/2 | G4/1 F4/1 E4/1 D4/1 | C4/2 F4/2 | C4/4`,5);
+const joA='E4/1 E4/1 E4/1 E4/1 | D4/1 D4/1 D4/2 | C4/1 C4/1 C4/1 C4/1 | E4/4 | A3/1 A3/1 A3/1 A3/1 | G3/1 G3/1 C4/2';
+const jolly=tp(`${joA} | D4/1 C4/1 D4/1 E4/1 | D4/4 | ${joA} | D4/1 C4/1 D4/1 E4/1 | C4/4`,5);
+const gmA='A3/1 E4/1 E4/1 D4/1 | C4/1 B3/1 A3/1 G3/1 | A3/1 B3/1 C4/1 D4/1',gmMer=tp(`R/3 A3/1 | ${gmA} | E4/3 A3/1 | ${gmA} | E4/3 E4/1 | F4/1 D4/1 E4/1 F4/1 | G4/1 A4/1 E4/1 D4/1 | C4/1 A3/1 B3/1 C4/1 | D4/2 C4/1 D4/1 | E4/2 F4/1 E4/1 | E4/1 D4/1 C4/1 B3/1 | A3/2 C4/.5 B3/.5 A3/1 | D4/2 C4/1 D4/1 | E4/1 F4/1 G4/1 A4/1 | E4/1 D4/1 C4/1 B3/1 | A3/4`,5);
+const sd1='C5/1 B4/.5 C5/.5 A4/1',sd4=Array(4).fill(sd1).join(' | '),sdU=Array(4).fill('E5/1 D5/.5 E5/.5 C5/1').join(' | ');
+const shche=`${sd4} | ${sd4} | ${sdU} | A5/1 A5/.5 A5/.5 G5/1 | E5/1 E5/.5 E5/.5 D5/1 | D5/1 D5/.5 D5/.5 E5/1 | A4/1 A4/.5 A4/.5 A4/1 | A5/1 A5/.5 A5/.5 G5/1 | E5/1 E5/.5 E5/.5 D5/1 | D5/1 D5/.5 D5/.5 E5/1 | A4/1 A4/.5 A4/.5 A4/1 | E4/.5 F#4/.5 G#4/.5 A4/.5 B4/.5 C5/.5 | D5/1 D5/1 C5/1 | E4/.5 F#4/.5 G#4/.5 A4/.5 B4/.5 C5/.5 | D5/1 D5/1 C5/1 | ${sd4} | ${sd4} | A4/3`;
+const ddA='C5/1 C5/1 D5/.5 C5/.5 B4/.5 A4/.5 | G4/3 G4/1 | A4/1 C5/1 C5/1 B4/1 | C5/2 C5/2',ddB='G5/1.5 F5/.5 E5/.5 F5/.5 G5/.5 E5/.5 | F5/1.5 E5/.5 D5/.5 E5/.5 F5/.5 D5/.5 | E5/1.5 D5/.5 C5/.5 D5/.5 E5/.5 C5/.5 | D5/1.5 C5/.5 B4/.5 C5/.5 D5/.5 B4/.5 | C5/1 B4/.5 A4/.5 G4/1 G4/1 | A4/1 C5/1 C5/1 B4/1 | C5/2 C5/2';
+const dingdong=`${ddA} | ${ddA} | ${ddB} | ${ddB}`;
+const vnE='D5/1 E5/1 C5/1 A4/1 | C5/1 D5/1 B4/1 G4/1 | A4/3',veni=`R/3 A4/1 | C5/1 E5/1 E5/1 E5/1 | D5/1 F5/1 E5/1 D5/1 | C5/3 C5/1 | ${vnE} A4/1 | D5/1 D5/1 A4/1 A4/1 | B4/1 C5/1 B4/1 A4/1 | G4/3 C5/1 | D5/1 E5/1 E5/1 E5/1 | D5/1 F5/1 E5/1 D5/1 | C5/3 G5/1 | G5/3 E5/1 | E5/3 E5/1 | D5/1 F5/1 E5/1 D5/1 | C5/3 C5/1 | ${vnE} R/1`;
+const stA='E4/.5 E4/.5 G4/1 E4/.5 E4/.5 G4/1 | A4/.5 G4/.5 E4/.5 G4/.5 C5/2 | D4/.5 D4/.5 F4/1 D4/.5 D4/.5 F4/1',stB='F4/1 A4/1 C5/1.5 A4/.5 | G4/1 E4/1 C4/2 | F4/1 A4/1 D5/1.5 C5/.5 | B4/1 A4/1 G4/2';
+const santa=`${stA} | G4/.5 F4/.5 D4/.5 F4/.5 B4/2 | ${stA} | G4/.5 A4/.5 B4/.5 D5/.5 C5/2 | ${stB} | ${stA} | G4/.5 F4/.5 D4/.5 F4/.5 B4/2 | ${stA} | G4/.5 A4/.5 B4/.5 D5/.5 C5/2 | C5/.5 G4/.5 E4/.5 G4/.5 C5/2`;
+const sfA='G4/2 E4/1 | A4/2 F4/1 | G4/1 C5/1 B4/1 | G4/3 | F4/2 D4/1 | G4/2 E4/1',flake=`${sfA} | D4/1 E4/1 F4/1 | D4/3 | ${sfA} | D4/1 F4/1 B3/1 | C4/3 | A4/1 C5/1 A4/1 | G4/2 E4/1 | F4/1 A4/1 F4/1 | E4/3 | A4/1 C5/1 E5/1 | D5/2 C5/1 | B4/1 A4/1 F#4/1 | G4/3 | ${sfA} | D4/1 F4/1 B4/1 | C5/3`;
+const wwC='C F D G E Am G C';
 /* [이름, 빠르기, 악보, 화음, 화음 박수, 스타일, 예전 번호(별 기록 옮기기)] */
 const L=[
  ['반짝반짝 작은별',100,twinkle,'C C F C F C G C C F C G C F C G C C F C F C G C',2,'box',0],
@@ -78,7 +114,7 @@ const L=[
  ['노를 저어라',116,x(row,3),x('C C C C C C G C',3),3,'pluck',8],
  ['아름답고 푸른 도나우',168,danube,'C C C C C C C G G G G G G G G C C C C C C C C F F Dm Dm G C C G G C',3,'waltz',-1],
  ['별빛 톡톡',104,x(rain,2),x('C C F G Dm Dm G C C F C C G C G C',2),2,'bossa',11],
- ['징글벨',116,jingle,'C C C C C C C C F F C C G G G G C C C C C C C C F F C C G G C C',2,'bells',12],
+ ['징글벨',138,jingle,'C C C C C C F F Dm Dm G G G G C C C C C C C C F F Dm Dm G G G G C C C C C C C C C C F F C C D D G G C C C C C C C C F F C C G G C C',2,'sleigh',12],
  ['꿈속의 고향 (신세계 교향곡)',84,newworld,'C C C C C G G G C C C C G G C C F F Em Am F G F F C C C C C G G G C C C C G G C C',2,'orch',-1],
  ['아침 종소리',112,x(fj,2),x('C C C C C C C C C C C C C G C C',2),2,'disco',10],
  ['미뉴에트',116,x(minuet,2),x('C C F C Dm C G G C C F C Dm C G C',2),3,'harpsi',-1],
@@ -103,7 +139,29 @@ const L=[
  ['무지개 대축제',124,x(rainbow,2),x('C C F F G G C C C F F C G G C C',2),2,'disco',23],
  ['터키 행진곡',112,turk,'Am Am Am Am Am Em Em Em Em Am Am Am Am Em Em Em C C G C G C E C E C G C G C E C E Am Am Am Am Dm Am E Am',2,'piano',-1],
  ['윌리엄 텔 서곡',138,tell,'C C C C G C C C G C C C C G C C C G C C C C G C C C G C C C C G C C C G C C C C',2,'gallop',-1],
- ['신나는 캉캉',126,x(cancan,2),x('C G C F G G C G C G C F G G C C',2),2,'gallop',22]
+ ['신나는 캉캉',126,x(cancan,2),x('C G C F G G C G C G C F G G C C',2),2,'gallop',22],
+ ['고요한 밤 거룩한 밤',96,silent,'C C C C G G C C F F C C F F C C G G C C C G C C',3,'choir',-1],
+ ['기쁘다 구주 오셨네',108,x(jw,2),x('C C G C F G C C C C C C C G G C C G C C',2),2,'march',-1],
+ ['위 위시 유 어 메리 크리스마스',152,wish,'C '+wwC+' C G D G C C G C '+wwC,3,'sleigh',-1],
+ ['덱 더 홀',138,deck,x('C C C C G C G C',2)+' G G C G Em Am D G C C C C F C G C',2,'sleigh',-1],
+ ['저 들 밖에 한밤중에',120,noel,'C '+x('C C F C F G C C',3),3,'snow',-1],
+ ['천사 찬송하기를',116,hark,'C C C C C C C C C C C C G G D G C C G C C C G C F F Dm Dm G C G C F F Dm Dm G C G C',2,'march',-1],
+ ['참 반가운 신도여',116,adeste,'C C C C G G C C C G Am D G C G D G G C C F C G D G C C G C C C C C G F D G F C G C C',2,'choir',-1],
+ ['글로리아 (천사들의 노래가)',126,gloria,tc(x('C C G C C C G C',2)+' '+x('C F Dm G C F G G C C C G',2)+' C C',5),2,'orch',-1],
+ ['오 베들레헴 작은 골',100,bethl,tc('C C C C G Dm C G C C C F G Dm C G C C Am F E E F G C C C C G Dm C G C C',5),2,'box',-1],
+ ['그 어린 주 예수',104,manger,'F '+x('F F A# F C C F F F F A# F C F C F',2),3,'dream',-1],
+ ['소나무야 소나무야',104,tannen,'F F F C F F F C F F C C F F F C F',3,'waltz',-1],
+ ['동방박사 세 사람',168,kings,'Am Am E Am Am Am E Am Am G C C Dm E Am G C C F C C C F C Am G F G C C F C',3,'gayo',-1],
+ ['착한 왕 웬세슬라스',126,wences,tc(x('C C C G F G C C',2)+' C G C C F G C C C G C G C G C F C C',5),2,'harpsi4',-1],
+ ['산타 니콜라스 할아버지',120,jolly,tc('C C G G Am Am C C F F C C D D G G C C G G Am Am C C F F C C G G C C',5),2,'country',-1],
+ ['만백성 기뻐하여라',138,gmMer,tc('Am Am Am Am Am G F G Em Em Am Am Am G F G Em Em Dm Dm C G Am G G G C C Am E Am Am G G C C Am E Am Am',5),2,'pop',-1],
+ ['종의 캐럴 (슈체드리크)',176,shche,'Am Am F F Dm Dm Am Am C C Am Am F Am Dm Am F Am Dm Am E E E E Am Am F F Dm Dm Am Am Am',3,'snow',-1],
+ ['딩동 즐거운 종소리',132,dingdong,x('C F C C F G C C',2)+' '+x('C C Dm Dm Am Am G G C C F G C C',2),2,'bells',-1],
+ ['곧 오소서 임마누엘',112,veni,'Am Am Dm C Am G Am Dm G G Am Dm C G C Dm C Am G Am',4,'orch',-1],
+ ['산타 로켓 출동',126,santa,'C C F C Dm Dm G G C C F C Dm Dm G C F F C C F F G G C C F C Dm Dm G G C C F C Dm Dm G C C C',2,'disco',-1],
+ ['눈송이 왈츠',138,flake,'C F C C G C G G C F C C G C G C F C F C F D D G C F C C G C G C',3,'snow',-1]
 ];
-return L.map(([name,bpm,mel,ch,cu,st,old])=>({name,bpm,mel:mel.replace(/\|/g,' ').trim(),bars:mel,ch,cu,st,old}));
+/* 갈래: x 캐럴, k 동요, c 클래식, f 민요, n 새 노래 */
+const CAT='k k k f n k k n f n k k c n x c k c f c n fx n f fx n c c n c n c n n c c n c c c'.split(' ');
+return L.map(([name,bpm,mel,ch,cu,st,old],i)=>({name,bpm,cat:CAT[i]||(i>57?'xn':'x'),mel:mel.replace(/\|/g,' ').trim(),bars:mel,ch,cu,st,old}));
 })();

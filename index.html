@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>쿵짝 우주여행</title>
-<meta name="claude:search" content="지구에서 로켓을 타고 출발하는 어린이용 정통 리듬게임. 내려오는 노트를 박자에 맞춰 누르면 노래가 완성되고, 연주할수록 달·목성·토성·블랙홀 같은 목적지가 점점 가까워진다. 여행지 40곳과 노래 40곡, 두 줄에서 여섯 줄까지 늘어나는 난이도, 길게 누르기, 콤보와 별, 연습 모드가 있는 세로형 모바일 음악 게임.">
+<meta name="claude:search" content="지구에서 로켓을 타고 출발하는 어린이용 정통 리듬게임. 쉬움과 어려움 중에서 고르고 캐럴, 동요, 클래식, 민요, 새 노래 60곡 가운데 원하는 노래를 바로 골라 연주한다. 난이도에 따라 건반 수, 노트 빠르기, 길게 누르기와 동시에 누르기가 달라지고, 연주할수록 목성이나 크리스마스 별 같은 목적지가 점점 가까워진다. 미리 듣기와 자동 연주가 있는 세로형 모바일 음악 게임.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gugi&family=Jua&display=swap" rel="stylesheet">
 <style>
@@ -42,11 +42,13 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .hero .r{position:relative;width:100%;max-width:33vh;aspect-ratio:397/479}.hero .r>img:last-child{position:relative;width:100%;display:block;filter:drop-shadow(0 16px 26px rgba(5,8,40,.55))}
 .hero .flame{left:-7%;top:73%;width:44%;transform:rotate(35.5deg)}
 @keyframes bob{50%{transform:translate(8px,-14px) rotate(2.5deg)}}
-.hb{display:grid;gap:14px;width:min(100%,350px);margin-top:auto}.hb .go{font-size:30px;min-height:74px}
-.row2{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.hb{display:grid;gap:14px;width:min(100%,360px);margin-top:auto}
+.df{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;text-align:left;min-height:84px;padding:12px 22px}.df b{font:400 30px/1.1 Gugi,Jua,sans-serif}.df small{grid-column:1;font-size:16px;line-height:1.25;opacity:.95}.df .ln{grid-row:1/3;grid-column:2}
+.df .ln u{width:9px;height:38px;border-radius:4px;background:#fff;color:rgba(255,255,255,.7)}
+.btn.ez{background:linear-gradient(#4fd6c4,#1ba6b4 52%,#127e9c);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -3px 6px rgba(0,50,80,.45),0 5px 0 #0b5670,0 12px 26px rgba(30,190,220,.28);text-shadow:0 1px 2px rgba(0,50,70,.6)}.btn.ez:active{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 1px 0 #0b5670}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--panel);border-radius:18px;padding:5px;box-shadow:inset 0 0 0 1.5px var(--line)}
-.seg button{min-height:46px;border-radius:14px;font-size:17px;color:var(--dim)}.seg button[aria-pressed=true]{background:linear-gradient(#5b74d8,#3b4fae);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.lk2{min-height:56px;padding:0 16px;border-radius:18px;font-size:17px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg button{min-height:44px;border-radius:14px;font-size:17px;color:var(--dim)}.seg button[aria-pressed=true]{background:linear-gradient(#5b74d8,#3b4fae);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.lk2{min-height:54px;padding:0 16px;border-radius:18px;font-size:17px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
 #cr{justify-self:center;font-size:14px;color:#e6edff;min-height:36px;padding:0 16px;border-radius:14px;background:rgba(8,12,34,.6);margin-top:-4px}
 </style>
 <section id="home" class="scr on">
@@ -54,39 +56,40 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <p class="s">노래를 연주하면 별이 가까워져요</p>
   <div class="hero"><div class="r"><img class="flame" data-flame alt=""><img src="img/rk_side.webp" alt="하얀 몸통에 빨간 날개를 단 로켓"></div></div>
   <div class="hb">
-    <button class="btn go" id="goMap">출발하기</button>
-    <div class="row2"><div class="seg" id="seg" role="group" aria-label="빠르기"></div><button class="lk2" id="goPrac">연습</button></div>
+    <button class="btn df ez" data-go="e"><b>쉬움</b><small>건반 2~3개, 천천히</small><span class="ln"><u></u><u></u><u></u></span></button>
+    <button class="btn df" data-go="h"><b>어려움</b><small>건반 4~6개, 더 빠르게</small><span class="ln"><u></u><u></u><u></u><u></u><u></u><u></u></span></button>
     <button id="cr">그림 출처</button>
   </div>
 </section>
 
 <style>
-#map{padding-left:0;padding-right:0;padding-bottom:0}
-.top{display:flex;align-items:center;gap:12px;padding:0 16px 10px;position:relative;z-index:3}
-.top h2{margin:0;font:400 24px/1.1 Gugi,Jua,sans-serif;flex:1}
-.pill{display:flex;align-items:center;gap:6px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:20px;padding:6px 14px;font-size:18px;color:var(--gold);white-space:nowrap}.pill svg{width:20px;height:20px}
-#prac{display:none;align-items:center;gap:10px;margin:0 16px 8px;padding:8px 8px 8px 16px;border-radius:18px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--gold);font-size:16px;z-index:3}#prac.on{display:flex}#prac span{flex:1;line-height:1.25}
-.sw{min-height:44px;padding:0 14px;border-radius:14px;background:#26305f;font-size:16px;white-space:nowrap}.sw[aria-pressed=true]{background:var(--gold);color:#2b1c00}
-.mapw{flex:1;overflow-y:auto;position:relative;-webkit-overflow-scrolling:touch;scrollbar-width:none;-webkit-mask:linear-gradient(transparent,#000 26px);mask:linear-gradient(transparent,#000 26px)}.mapw::-webkit-scrollbar{display:none}
-.mapin{position:relative;max-width:520px;margin:0 auto}.mapin>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.node{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;width:172px}
-.node .p{display:block;position:relative}.node::after{content:"";position:absolute;z-index:-1;left:4%;right:4%;bottom:-16px;height:100px;background:radial-gradient(closest-side,rgba(5,7,22,.86),rgba(5,7,22,.55) 55%,transparent)}.node{isolation:isolate}.node .p img{width:100%;height:100%;display:block}
-.node.lk .p img{filter:brightness(.34) saturate(.35)}
-.node .p svg{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 5px #000)}
-.node b{font-weight:400;font-size:20px;line-height:1.15;margin-top:-4px;text-shadow:0 1px 3px #050716,0 0 12px #050716}
-.node i{font-style:normal;font-size:15px;color:#c3cff2;line-height:1.25;text-shadow:0 1px 3px #050716,0 0 10px #050716}
-.node.lk b,.node.lk i{opacity:.55}
-.node .m{display:flex;align-items:center;gap:8px;margin-top:3px;height:20px}.node .m svg{width:18px;height:18px}.st{display:flex;gap:1px}
-.ln{display:flex;gap:2.5px}.ln u{width:5px;height:14px;border-radius:2px;box-shadow:0 0 6px currentColor;background:currentColor}
-.node.nx .p::before{content:"";position:absolute;inset:2%;border-radius:50%;border:2.5px solid #fff;animation:rp 1.7s ease-out infinite}@keyframes rp{from{transform:scale(.86);opacity:1}to{transform:scale(1.32);opacity:0}}
-.shake{animation:shk .35s}@keyframes shk{25%{translate:-8px}75%{translate:8px}}
-.chh{position:absolute;left:0;right:0;text-align:center;font:400 21px/1.2 Gugi,Jua,sans-serif;text-shadow:0 1px 4px #050716,0 0 16px #050716;pointer-events:none}
-.mr{position:absolute;width:62px;aspect-ratio:397/479;pointer-events:none;animation:bob 3.4s ease-in-out infinite;z-index:2}.mr>img:last-child{position:relative;width:100%}.mr .flame{left:-7%;top:73%;width:44%;transform:rotate(35.5deg)}
+#pick{padding-left:0;padding-right:0;padding-bottom:0}
+.top{display:flex;align-items:center;gap:10px;padding:0 14px 6px;position:relative;z-index:3}
+.pill{display:flex;align-items:center;gap:5px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:20px;padding:6px 12px;font-size:18px;color:var(--gold);white-space:nowrap;min-height:44px}.pill svg{width:20px;height:20px}
+.tabs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:20px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tabs button{min-height:46px;border-radius:16px;font:400 20px/1 Gugi,Jua,sans-serif;color:var(--dim)}.tabs button[aria-pressed=true]{color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5)}
+.tabs [data-d=e][aria-pressed=true]{background:linear-gradient(#4fd6c4,#127e9c)}.tabs [data-d=h][aria-pressed=true]{background:linear-gradient(#ff7d93,#d8245a)}
+.hr{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:center;height:clamp(118px,22vh,190px);padding:0 14px 0 20px;max-width:640px;width:100%;margin:0 auto}
+.hr h2{margin:0;font:400 clamp(21px,6.3vw,30px)/1.2 Gugi,Jua,sans-serif;text-wrap:balance;text-shadow:0 2px 0 #26306e,0 0 18px #050716}.hr p{margin:4px 0 8px;font-size:17px;color:#d5e0ff;text-shadow:0 1px 4px #050716}
+.hr .m{display:flex;align-items:center;gap:8px;font-size:15px;color:#dce6ff;min-height:22px;text-shadow:0 1px 4px #050716}.hr .m .ln u{width:7px;height:18px}.hr .m svg{width:22px;height:22px}#spot{height:100%}
+.ln{display:inline-flex;gap:3px}.ln u{width:5px;height:14px;border-radius:2px;box-shadow:0 0 6px currentColor;background:currentColor}.st{display:inline-flex;gap:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none;flex:none}.chips::-webkit-scrollbar,.list::-webkit-scrollbar{display:none}
+@media (min-width:560px){.chips{justify-content:center}}
+.chips button{flex:none;min-height:44px;padding:0 17px;border-radius:22px;font-size:17px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);color:#d5dffb}.chips button[aria-pressed=true]{background:#eef3ff;color:#141a40;box-shadow:none}
+.list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 14px 12px;width:100%;max-width:640px;margin:0 auto;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
+.list h3{margin:12px 6px 8px;font:400 18px/1.2 Gugi,Jua,sans-serif;text-shadow:0 1px 5px #050716}.list h3:first-child{margin-top:2px}.list h3 small{font:15px Jua,sans-serif;color:var(--dim);margin-left:4px}
+.sg{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:66px;margin-bottom:7px;padding:6px 14px 6px 8px;border-radius:20px;text-align:left;background:rgba(13,18,46,.80);box-shadow:inset 0 0 0 1px rgba(150,180,255,.16)}
+.sg img{width:52px;height:52px;display:block}.sg b{display:block;font-weight:400;font-size:19px;line-height:1.2}.sg i{display:block;font-style:normal;font-size:15px;color:#aebce4;line-height:1.3}
+.sg .rt{display:grid;justify-items:end;gap:6px}.sg .st svg{width:17px;height:17px}
+.sg[aria-pressed=true]{background:linear-gradient(rgba(74,96,196,.94),rgba(44,60,142,.94));box-shadow:inset 0 0 0 2px #cfe0ff}.sg[aria-pressed=true] i{color:#dfe8ff}
+.dock{flex:none;display:grid;gap:10px;padding:10px 14px calc(env(safe-area-inset-bottom) + 14px);width:100%;max-width:640px;margin:0 auto}.dock .row{display:grid;grid-template-columns:1fr auto;gap:10px}#go{font-size:28px;min-height:66px}
 </style>
-<section id="map" class="scr">
-  <div class="top"><button class="btn w rb" id="mapBack" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>우주 지도</h2><span class="pill" id="mapCnt"></span></div>
-  <div id="prac"><span>연습 모드: 모든 별이 열려 있고 기록은 남지 않아요</span><button class="sw" id="autoB" aria-pressed="false">자동 연주</button></div>
-  <div class="mapw" id="mapw"></div>
+<section id="pick" class="scr">
+  <div class="top"><button class="btn w rb" id="pickBack" aria-label="처음으로"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="tabs" id="tabs" role="group" aria-label="난이도"><button data-d="e">쉬움</button><button data-d="h">어려움</button></div><span class="pill" id="starCnt"></span></div>
+  <div class="hr"><div><h2 id="hN"></h2><p id="hD"></p><div class="m" id="hB"></div><div class="m" id="hS"></div></div><div id="spot"></div></div>
+  <div class="chips" id="chips" role="group" aria-label="노래 갈래"></div>
+  <div class="list" id="list"></div>
+  <div class="dock"><div class="row"><div class="seg" id="seg" role="group" aria-label="빠르기"></div><button class="lk2" id="goAuto">자동 연주</button></div><button class="btn" id="go">출발하기</button></div>
 </section>
 
 <style>
@@ -115,7 +118,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <canvas id="cv"></canvas>
   <div class="hud"><div class="r1"><button class="btn w rb" id="pauseB" aria-label="잠깐 멈춤"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4.4" height="14" rx="1.6" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6" fill="currentColor"/></svg></button>
     <div class="jr"><img id="jA" alt=""><div class="bar"><i id="jI"></i><img id="jR" src="img/rk_side.webp" alt=""></div><img id="jB" alt=""></div><b id="score">0</b></div>
-    <div class="r2"><span id="sname"></span><span class="pb" id="pbadge">연습 중</span><span class="st" id="gst"></span></div></div>
+    <div class="r2"><span id="sname"></span><span class="pb" id="pbadge">자동 연주</span><span class="st" id="gst"></span></div></div>
   <div class="combo" id="combo"></div><div class="jd" id="jd"></div><div class="arr" id="arr"></div><div class="cd" id="cd"></div>
 </section>
 
@@ -128,15 +131,15 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .bigst{display:flex;justify-content:center;gap:4px;margin:10px 0 8px}.bigst svg{width:66px;height:66px;opacity:.3;transform:scale(.7);transition:transform .35s cubic-bezier(.3,1.8,.5,1),opacity .2s}.bigst svg:nth-child(2){margin-top:-8px}.bigst svg.on{opacity:1;transform:scale(1);filter:drop-shadow(0 0 14px rgba(255,200,70,.7))}
 .bigst path{fill:url(#sg);stroke:#fff3c8;stroke-width:.9}
 .stat{display:flex;justify-content:center;gap:22px;margin:0 0 14px;font-size:15px;color:var(--dim)}.stat b{display:block;font:400 23px/1.2 Gugi,Jua,sans-serif;color:#fff;font-variant-numeric:tabular-nums}.stat .nw{color:var(--gold)}
-.cbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cbtn .btn{font-size:20px;padding:8px 10px}.cbtn .full{grid-column:1/-1;font-size:24px}
+.cbtn{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cbtn .btn{font-size:20px;padding:8px 10px}.cbtn .full{grid-column:1/-1;font-size:24px}.cbtn small{display:block;font-size:16px;line-height:1.2;opacity:.95}.bigst:empty,.stat:empty{display:none}.stat:empty+.cbtn{margin-top:16px}
 #info .card{text-align:left;font-size:16px;line-height:1.55}#info h3{margin-bottom:8px}#info p{margin:0 0 10px;color:#d3ddfb}#info a{color:var(--cyan)}
-@media (max-height:700px){#home h1{margin-top:1vh;font-size:clamp(44px,13vw,72px)}#home p.s{margin-top:10px;font-size:17px}.hero .r{max-width:25vh}.hb{gap:9px}.hb .go{min-height:62px;font-size:26px}.seg button{min-height:42px}.lk2{min-height:52px}#cr{min-height:32px;font-size:13px}
+@media (max-height:700px){#home h1{margin-top:1vh;font-size:clamp(44px,13vw,72px)}#home p.s{margin-top:10px;font-size:17px}.hero .r{max-width:22vh}.hb{gap:10px}.df{min-height:72px}.seg button{min-height:40px}.lk2{min-height:50px}.hr{height:112px}#go{min-height:56px;font-size:24px}.dock{gap:8px;padding-top:6px}.sg{min-height:60px}#cr{min-height:32px;font-size:13px}
 .card{padding:14px 16px 16px}.bigst{margin:4px 0 2px}.bigst svg{width:50px;height:50px}.stat{margin-bottom:9px}.stat b{font-size:20px}.fact{margin-top:4px;font-size:16px}.cbtn{gap:10px}.cbtn .btn{min-height:50px;font-size:18px}.cbtn .full{font-size:21px;min-height:54px}.arr{font-size:clamp(32px,10vw,56px)}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset=".5" stop-color="#ffcb3d"/><stop offset="1" stop-color="#f08a1c"/></linearGradient></defs></svg>
-<div class="ov" id="res"><div class="card"><h3 id="rMsg"></h3><p class="fact" id="rFact"></p><div class="bigst" id="rStars"></div><div class="stat" id="rStat"></div><div class="cbtn"><button class="btn full" id="rNext">다음 별로 출발</button><button class="btn w" id="rAgain">한 번 더</button><button class="btn w" id="rMap">지도로</button></div></div></div>
-<div class="ov" id="pau"><div class="card"><h3>잠깐 쉬어요</h3><div class="cbtn" style="margin-top:20px"><button class="btn full" id="pGo">계속하기</button><button class="btn w" id="pRe">처음부터</button><button class="btn w" id="pQuit">지도로</button></div></div></div>
-<div class="ov" id="info"><div class="card"><h3>그림 출처</h3><p>태양, 여덟 행성, 달: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0). 크기와 밝기를 바꿨어요.</p><p>위성, 왜소행성, 소행성, 혜성, 금성 구름: <a href="https://github.com/CelestiaProject/CelestiaContent">Celestia 프로젝트</a>. NASA, JPL, USGS, ESA 자료를 바탕으로 Askaniy Anpilogov, ItzImcool, AstroChara, cubicApocalypse, John van Vliet, Björn Jónsson, Paul Schenk, Philip Stooke 등이 만들었어요. 파일마다 CC0, CC BY, CC BY-SA, GPL 조건이 달라요. 명왕성과 카론은 CC BY-NC-SA 3.0이라 돈을 버는 데는 쓸 수 없어요.</p><p>태양계 밖의 행성, 성운, 펄서, 블랙홀, 은하는 상상해서 그린 모습이에요. 하우메아와 에리스도 가까이서 찍은 사진이 아직 없어서 상상한 모습이고, 핼리 혜성에는 다른 혜성의 표면을 썼어요.</p><button class="btn w" id="iX" style="width:100%">닫기</button></div></div>
+<div class="ov" id="res"><div class="card"><h3 id="rMsg"></h3><p class="fact" id="rFact"></p><div class="bigst" id="rStars"></div><div class="stat" id="rStat"></div><div class="cbtn"><button class="btn full" id="rNext">다음 노래</button><button class="btn w" id="rAgain">한 번 더</button><button class="btn w" id="rMap">노래 고르기</button></div></div></div>
+<div class="ov" id="pau"><div class="card"><h3>잠깐 쉬어요</h3><div class="cbtn" style="margin-top:20px"><button class="btn full" id="pGo">계속하기</button><button class="btn w" id="pRe">처음부터</button><button class="btn w" id="pQuit">노래 고르기</button></div></div></div>
+<div class="ov" id="info"><div class="card"><h3>그림 출처</h3><p>태양, 여덟 행성, 달: <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> (CC BY 4.0). 크기와 밝기를 바꿨어요.</p><p>위성, 왜소행성, 소행성, 혜성, 금성 구름: <a href="https://github.com/CelestiaProject/CelestiaContent">Celestia 프로젝트</a>. NASA, JPL, USGS, ESA 자료를 바탕으로 Askaniy Anpilogov, ItzImcool, AstroChara, cubicApocalypse, John van Vliet, Björn Jónsson, Paul Schenk, Philip Stooke 등이 만들었어요. 파일마다 CC0, CC BY, CC BY-SA, GPL 조건이 달라요. 명왕성과 카론은 CC BY-NC-SA 3.0이라 돈을 버는 데는 쓸 수 없어요.</p><p>사탕이나 트리 같은 크리스마스 별나라와 성단 그림은 이 게임을 위해 새로 그렸어요. 태양계 밖의 행성, 성운, 펄서, 블랙홀, 은하도 상상해서 그린 모습이에요. 하우메아, 마케마케, 에리스도 가까이서 찍은 사진이 아직 없어서 상상한 모습이고, 핼리 혜성에는 다른 혜성의 표면을 썼어요.</p><button class="btn w" id="iX" style="width:100%">닫기</button></div></div>
 
 <script src="songs.js"></script>
 <script src="data.js"></script>
